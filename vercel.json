@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json.schemastore.org/vercel.json",
+  "version": 2,
+  "builds": [{ "src": "package.json", "use": "@vercel/static-build" }],
+  "routes": [
+    { "src": "/static/(.*)", "dest": "/dist/assets/$1" },
+    { "src": "/(.*)", "dest": "/dist/index.html" }
+  ]
+}
