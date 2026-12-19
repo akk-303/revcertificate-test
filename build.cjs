@@ -27,7 +27,7 @@ async function main() {
 
   console.log('Step 2: Building JS with esbuild...')
   execSync(
-    'node ./node_modules/esbuild/lib/main.js src/main.tsx --bundle --outfile=' +
+    'npx esbuild src/main.tsx --bundle --outfile=' +
       path.join(assetsDir, 'index.js') +
       ' --format=esm --target=es2020 --define:process.env.NODE_ENV="production"',
     { stdio: 'inherit' },
