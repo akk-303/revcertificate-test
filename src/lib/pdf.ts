@@ -1,5 +1,5 @@
 import { jsPDF } from 'jspdf'
-import htmlToImage from 'html-to-image'
+import { toPng } from 'html-to-image'
 
 export const exportCertificateToPDF = async (
   element: HTMLElement,
@@ -7,7 +7,7 @@ export const exportCertificateToPDF = async (
 ): Promise<void> => {
   if (!element) return
 
-  const dataUrl = await htmlToImage.toPng(element, {
+  const dataUrl = await toPng(element, {
     cacheBust: true,
     pixelRatio: 2,
     width: element.offsetWidth * 2,
