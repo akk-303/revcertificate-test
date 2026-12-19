@@ -12,12 +12,12 @@ if (fs.existsSync('public')) {
   fs.cpSync('public', outDir, { recursive: true })
 }
 
-execSync('npx tailwindcss -i ./src/index.css -o ./dist/assets/index.css --minify', {
+execSync('./node_modules/.bin/tailwindcss -i ./src/index.css -o ./dist/assets/index.css --minify', {
   stdio: 'inherit',
 })
 
 execSync(
-  'npx esbuild src/main.tsx --bundle --outfile=./dist/assets/index.js --format=esm --target=es2020 --define:process.env.NODE_ENV="production"',
+  './node_modules/.bin/esbuild src/main.tsx --bundle --outfile=./dist/assets/index.js --format=esm --target=es2020 --define:process.env.NODE_ENV="production"',
   { stdio: 'inherit' },
 )
 
