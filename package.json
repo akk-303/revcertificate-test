@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "dev": "vite",
-    "build": "mkdir -p dist/assets && npx tailwindcss -i ./src/index.css -o ./dist/assets/index.css --minify && npx esbuild src/main.tsx --bundle --outfile=./dist/assets/index.js --format=esm --target=es2020 --define:process.env.NODE_ENV=\\\"production\\\" && node -e \"const fs=require('fs');let h=fs.readFileSync('index.html','utf8');h=h.replace(/src=\\\\\"\\\\/src\\\\/main\\\\.tsx\\\\\"/,'src=\\\\\"/assets/index.js\\\\\"').replace(/<link rel=\\\\\"icon\\\\\" type=\\\\\"image\\\\/svg+xml\\\\\" href=\\\\\"\\\\/vite\\\\.svg\\\\\" \\\\/>/,'');fs.mkdirSync('dist',{recursive:true});fs.writeFileSync('dist/index.html',h);console.log('Build complete');\"",
+    "build": "node build.cjs",
     "lint": "npx eslint src --ext .ts,.tsx --fix 2>/dev/null || echo 'lint skipped'",
     "preview": "vite preview",
     "test": "echo \"Error: no test specified\" && exit 1"
