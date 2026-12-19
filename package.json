@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "dev": "vite",
-    "build": "node build.mjs",
+    "build": "sh build.sh",
     "lint": "npx eslint src --ext .ts,.tsx --fix 2>/dev/null || echo 'lint skipped'",
     "preview": "vite preview",
     "test": "echo \"Error: no test specified\" && exit 1"
