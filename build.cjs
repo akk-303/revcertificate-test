@@ -13,7 +13,7 @@ if (fs.existsSync('public')) {
 }
 
 try {
-  execSync('npx vite build', { stdio: 'inherit', maxBuffer: 50 * 1024 * 1024 })
+  execSync('node node_modules/vite/bin/vite.js build', { maxBuffer: 50 * 1024 * 1024 })
   console.log('Build complete')
 } catch (err) {
   console.error('Build failed:', err.message)
@@ -22,13 +22,12 @@ try {
   const errorStderr = err.stderr ? err.stderr.toString() : ''
   fs.writeFileSync(
     path.join(outDir, 'build-error.txt'),
-    `STDOUT:\n${errorMsg}\n\nSTDERR:\n${errorStderr}\n\nMESSAGE:\n${err.message}`
+    `EXIT CODE: ${err.status}\nSTDOUT:\n${errorMsg}\n\nSTDERR:\n${errorStderr}\n\nMESSAGE:\n${err.message}\n\nCOMMAND: ${err.command}`
   )
-  // Create a minimal index.html so the site doesn't completely break
   fs.writeFileSync(
     path.join(outDir, 'index.html'),
     '<!DOCTYPE html><html><body><h1>Build failed</h1><pre id="error"></pre><script>fetch("/build-error.txt").then(r=>r.text()).then(t=>{document.getElementById("error").textContent=t})</script></body></html>'
   )
-  // Don't exit with error - let Vercel deploy so we can see the error
+  console.error('Build output:\n' + errorMsg + '\n' + errorStderr)
   console.log('Build failed but deploying error page for debugging')
 }
