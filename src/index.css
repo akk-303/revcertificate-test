@@ -51,20 +51,87 @@
     overflow: hidden;
   }
   .premium-btn {
-    @apply inline-flex items-center justify-center rounded-xl px-6 py-3 text-sm font-semibold transition-all duration-200 shadow-sm;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.75rem;
+    padding: 0.75rem 1.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: all 0.2s;
+    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
   }
   .premium-btn-primary {
-    @apply premium-btn bg-brand-600 text-white hover:bg-brand-700 active:scale-95 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.75rem;
+    padding: 0.75rem 1.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: all 0.2s;
+    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    background-color: #2563eb;
+    color: #ffffff;
+  }
+  .premium-btn-primary:hover {
+    background-color: #1d4ed8;
+  }
+  .premium-btn-primary:active {
+    transform: scale(0.95);
+  }
+  .premium-btn-primary:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #3b82f6;
   }
   .premium-btn-ghost {
-    @apply premium-btn bg-white text-premium-ink border border-premium-line hover:bg-premium-dark/5 active:scale-95 focus:outline-none focus:ring-2 focus:ring-brand-500;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.75rem;
+    padding: 0.75rem 1.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: all 0.2s;
+    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    background-color: #ffffff;
+    color: #111827;
+    border: 1px solid #e5e7eb;
+  }
+  .premium-btn-ghost:hover {
+    background-color: #f9fafb;
+  }
+  .premium-btn-ghost:active {
+    transform: scale(0.95);
+  }
+  .premium-btn-ghost:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #3b82f6;
   }
   .glass-panel {
-    @apply bg-white/80 backdrop-blur-md border border-white/60 rounded-2xl;
+    background-color: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 0.5rem;
     box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
   }
   .input-premium {
-    @apply block w-full rounded-xl border border-premium-line bg-white px-4 py-3 text-premium-ink placeholder:text-premium-muted focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-all;
+    display: block;
+    width: 100%;
+    border-radius: 0.75rem;
+    border: 1px solid #e5e7eb;
+    background-color: #ffffff;
+    padding: 0.75rem 1rem;
+    color: #111827;
+    transition: all 0.2s;
+  }
+  .input-premium::placeholder {
+    color: #6b7280;
+  }
+  .input-premium:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px #3b82f6;
+    border-color: transparent;
   }
 }
 
