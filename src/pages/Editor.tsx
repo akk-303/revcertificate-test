@@ -116,7 +116,7 @@ export const Editor = () => {
             <Save className="w-4 h-4 mr-2" /> Save Draft
           </Button>
           <Button
-            onClick={() => onSubmit(watch() as CertificateFormData)}
+            onClick={handleSubmit(onSubmit)}
             className="premium-btn-primary"
           >
             <Plus className="w-4 h-4 mr-2" /> Create Certificate

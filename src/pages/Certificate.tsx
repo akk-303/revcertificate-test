@@ -15,6 +15,7 @@ import {
   Copy,
   Award,
   ShieldCheck,
+  BookOpen,
 } from 'lucide-react'
 
 interface CertificatePageProps {
@@ -188,10 +189,7 @@ export const Certificate = () => {
                   <InfoRow icon={ImageIcon} label="Journal Name">
                     {certificate.journal.name}
                   </InfoRow>
-                  <InfoRow
-                    icon={{ className: 'w-5 h-5 text-premium-muted' }}
-                    label="ISSN"
-                  >
+                  <InfoRow icon={BookOpen} label="ISSN">
                     {certificate.journal.issn}
                   </InfoRow>
                   <InfoRow icon={BuildingIcon} label="Publisher">
