@@ -1,6 +1,9 @@
 {
+  "builds": [
+    { "src": "package.json", "use": "@vercel/static-build", "config": { "command": "npm run build", "distDir": "dist" } }
+  ],
   "routes": [
-    { "src": "/static/(.*)", "dest": "/dist/assets/$1" },
+    { "src": "/assets/(.*)", "dest": "/dist/assets/$1" },
     { "src": "/(.*)", "dest": "/dist/index.html" }
   ]
 }
